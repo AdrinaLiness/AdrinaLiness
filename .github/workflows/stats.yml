@@ -1,0 +1,45 @@
+# ============================================================
+#  Статистика профиля: каждый день генерирует SVG-карточки
+#  (github-profile-summary-cards) и коммитит их в этот же
+#  репозиторий в папку profile-summary-card-output/.
+#
+#  Всё своё — как у змейки: не зависит ни от Vercel, ни от
+#  чужих сервисов, ни от блокировок.
+#
+#  Расписание: каждый день в 05:00 UTC = 08:00 МСК
+#  (в cron ВСЕГДА указывается время по UTC).
+#  Ручной запуск: Actions -> Статистика профиля -> Run workflow
+# ============================================================
+
+name: Статистика профиля
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  generate-cards:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # разрешение коммитить карточки в репозиторий
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Сгенерировать карточки статистики
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          # Встроенный токен репозитория — свой PAT создавать не нужно
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: AdrinaLiness
+          # Ветка, куда сохранить карточки (основная ветка профиля)
+          BRANCH_NAME: "main"
+          # Автоматически пушить сгенерированные файлы
+          AUTO_PUSH: true
+          # Пусто = сгенерировать ВСЕ темы: github_dark, radical, dracula,
+          # tokyonight, nord_dark, 2077, monokai, transparent и другие.
+          # Хочешь только одну тему — впиши её, например: THEME: "github_dark"
+          THEME: ""
+          # Часовой пояс для карточки продуктивных часов
+          TIME_ZONE: "Europe/Moscow"
