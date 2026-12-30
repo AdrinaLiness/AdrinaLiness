@@ -49,13 +49,15 @@
 ###
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=AdrinaLiness&theme=bear&show_icons=true&hide_border=true&count_private=true&locale=ru" alt="Статистика GitHub" />
+  <img src="https://raw.githubusercontent.com/AdrinaLiness/AdrinaLiness/main/profile-summary-card-output/github_dark/3-stats.svg" alt="Статистика GitHub" height="290" />
 </p>
 
 ###
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=AdrinaLiness&theme=radical&no-frame=true&no-bg=true&margin-w=4" alt="Трофеи GitHub" />
+  <img src="https://raw.githubusercontent.com/AdrinaLiness/AdrinaLiness/main/profile-summary-card-output/github_dark/1-repos-per-language.svg" alt="Языки в репозиториях" height="230" />
+  <img width="12" />
+  <img src="https://raw.githubusercontent.com/AdrinaLiness/AdrinaLiness/main/profile-summary-card-output/github_dark/2-most-commit-language.svg" alt="Языки в коммитах" height="230" />
 </p>
 
 ###
